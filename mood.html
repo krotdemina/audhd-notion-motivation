@@ -131,7 +131,7 @@
 
   <script>
     let lastIndexes = {};
-    const folderPath = "WIDGET%20IMAGE/"; 
+    const folderPath = "WIDGET IMAGE/"; 
 
     function selectMood(key, images, btnElement) {
       const title = document.getElementById('main-title');
@@ -143,7 +143,8 @@
         lastIndexes[key] = (lastIndexes[key] + 1) % images.length;
       }
       
-      const selectedImg = folderPath + encodeURIComponent(images[lastIndexes[key]]);
+      const fileName = images[lastIndexes[key]];
+      const selectedImg = folderPath + fileName;
 
       const imgBox = document.getElementById('img-box');
       const imgTag = document.getElementById('mood-img');
