@@ -13,7 +13,6 @@
       --accent: #8c6d58;
       --text: #f4eae1;
       --active: #d9ab7e;
-      --btn-hover: #c49669;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -111,7 +110,7 @@
       <button onclick="selectMood('travail', ['blocage.jpg', 'procrastination.jpg', 'blocage2.jpg', 'procrastination2.jpg'], this)">
         j'arrive pas à me mettre au travail
       </button>
-      <button onclick="selectMood('fatigue', ['fatiguepasfini.jpg', 'repos.jpg', 'blocage.jpg', 'blocage2.jpg'], this)">
+      <button onclick="selectMood('fatigue', ['fatiguépasfini.jpg', 'repos.jpg', 'blocage.jpg', 'blocage2.jpg'], this)">
         je suis fatiguée
       </button>
       <button onclick="selectMood('overwhelmed', ['overwhelmed.jpg', 'overwhelmed2.jpg'], this)">
@@ -120,7 +119,7 @@
       <button onclick="selectMood('stress', ['stress.jpg', 'stress2.jpg', 'stress3.jpg', 'Stress4.jpg'], this)">
         je stresse
       </button>
-      <button onclick="selectMood('rien', ['culpabilite.jpg', 'repos.jpg', 'smallwins.jpg'], this)">
+      <button onclick="selectMood('rien', ['culpabilité.jpg', 'repos.jpg', 'smallwins.jpg'], this)">
         j'ai rien fait aujourd'hui
       </button>
     </div>
@@ -132,11 +131,9 @@
 
   <script>
     let lastIndexes = {};
-    const folderPath = "images/"; 
 
     function selectMood(key, images, btnElement) {
-      const title = document.getElementById('main-title');
-      title.style.display = 'none';
+      document.getElementById('main-title').style.display = 'none';
 
       if (lastIndexes[key] === undefined) {
         lastIndexes[key] = 0;
@@ -144,8 +141,7 @@
         lastIndexes[key] = (lastIndexes[key] + 1) % images.length;
       }
       
-      const fileName = images[lastIndexes[key]];
-      const selectedImg = folderPath + fileName;
+      const selectedImg = images[lastIndexes[key]];
 
       const imgBox = document.getElementById('img-box');
       const imgTag = document.getElementById('mood-img');
